@@ -2,17 +2,11 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(10, 10, 10, 0.9);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(16px);
-}
-
-@supports (-moz-appearance: none) {
-  .site-header {
-    background: rgba(10, 10, 10, 0.96);
-    backdrop-filter: none;
-  }
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 8, 22, 0.74);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
 }
 
 body .search-shortcut-banner.search-shortcut-banner {
@@ -50,12 +44,22 @@ html[data-search-shortcut-banner-dismissed='true']
 
 .navbar {
   display: flex;
-  max-width: 1200px;
+  max-width: 1280px;
   min-height: 64px;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.75rem;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 18px;
+}
+
+/* Keep the nav flush with the content box on narrower page layouts. */
+body:has(.character-page) .navbar {
+  max-width: 1200px;
+  padding: 0 16px;
+}
+
+body:has(.simple-page-wide) .navbar {
+  padding: 0 16px;
 }
 
 .logo-link {
@@ -63,13 +67,18 @@ html[data-search-shortcut-banner-dismissed='true']
   flex: 0 0 auto;
   align-items: center;
   gap: 0.55rem;
-  color: var(--accent);
-  font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: 0.2px;
+  color: #e9ecf8;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   line-height: 1;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.logo-accent {
+  color: var(--accent);
 }
 
 .logo-link:hover {
@@ -96,9 +105,9 @@ html[data-search-shortcut-banner-dismissed='true']
   align-items: center;
   gap: 0.45rem;
   border: 0;
-  padding: 0 0.75rem;
+  padding: 0 0.95rem;
   background: transparent;
-  color: color-mix(in srgb, var(--text) 82%, transparent);
+  color: color-mix(in srgb, var(--text) 70%, transparent);
   cursor: pointer;
   font: inherit;
   font-size: 0.92rem;
@@ -113,12 +122,12 @@ html[data-search-shortcut-banner-dismissed='true']
 
 .nav-link::after {
   position: absolute;
-  right: 0.75rem;
+  right: 0;
   bottom: 0;
-  left: 0.75rem;
+  left: 0;
   height: 2px;
-  border-radius: 999px 999px 0 0;
   background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
   content: '';
   opacity: 0;
   transform: scaleX(0.55);
@@ -140,7 +149,8 @@ a.nav-link:focus-visible,
 
 .nav-link[aria-current='page'],
 .nav-dropdown.is-current > summary {
-  color: var(--accent);
+  background: linear-gradient(180deg, transparent, rgba(255, 215, 128, 0.15));
+  color: #ffe6ae;
 }
 
 .nav-link[aria-current='page']::after,
@@ -185,8 +195,12 @@ a.nav-link:focus-visible,
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 0.45rem;
-  background: color-mix(in srgb, rgb(10, 10, 10) 82%, var(--bg));
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  background: rgba(8, 10, 28, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 16px 36px rgba(0, 0, 0, 0.38);
 }
 
 .dropdown-menu::before {
@@ -362,8 +376,10 @@ a.nav-link:focus-visible,
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding: 0.55rem 0.75rem 0.75rem;
-    background: color-mix(in srgb, rgb(10, 10, 10) 82%, var(--bg));
-    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.24);
+    background: rgba(8, 10, 28, 0.94);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.3);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);

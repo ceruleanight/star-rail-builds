@@ -16,9 +16,7 @@
 
 .artifact-set-filters {
     grid-template-columns:
-        minmax(220px, 1fr)
-        minmax(220px, 0.9fr)
-        repeat(2, minmax(126px, 0.42fr));
+        minmax(220px, 1fr) minmax(220px, 0.9fr) repeat(2, minmax(126px, 0.42fr));
 }
 
 .artifact-set-set-filter {
@@ -27,7 +25,6 @@
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 8px;
     padding: 8px 10px;
-    background: rgba(8, 16, 31, 0.78);
 }
 
 .artifact-set-set-filter summary {
@@ -67,8 +64,7 @@
     padding: 4px;
     scrollbar-width: thin;
     scrollbar-color:
-        color-mix(in srgb, var(--accent) 58%, transparent)
-        rgba(8, 11, 16, 0.68);
+        color-mix(in srgb, var(--accent) 58%, transparent) rgba(8, 11, 16, 0.68);
 }
 
 .artifact-set-filters .artifact-set-set-filter .artifact-set-set-option {
@@ -702,7 +698,7 @@
     background: transparent;
 }
 
-.relic-roster-bar > .roster-toolbar:first-child {
+.relic-roster-bar>.roster-toolbar:first-child {
     min-height: 40px;
     justify-content: space-between;
     /* border: 1px solid rgba(255, 255, 255, 0.08); */
@@ -711,13 +707,13 @@
     /* background: rgba(8, 16, 31, 0.78); */
 }
 
-.relic-roster-bar > .roster-toolbar:first-child > p {
+.relic-roster-bar>.roster-toolbar:first-child>p {
     color: var(--text);
     font-size: 0.82rem;
     font-weight: 760;
 }
 
-.relic-roster-bar > .roster-toolbar:first-child > p strong {
+.relic-roster-bar>.roster-toolbar:first-child>p strong {
     color: var(--accent);
 }
 
@@ -775,7 +771,6 @@
     min-height: 42px;
     justify-content: center;
     border-radius: 6px;
-    background: rgba(8, 16, 31, 0.78);
     font-size: 0.78rem;
     font-weight: 760;
 }
@@ -816,7 +811,6 @@
     min-height: 72px;
     box-sizing: border-box;
     padding: 10px 12px;
-    background: rgba(8, 16, 31, 0.78);
 }
 
 @media (max-width: 880px) {
@@ -830,7 +824,7 @@
 }
 
 @media (max-width: 620px) {
-    .relic-roster-bar > .roster-toolbar:first-child {
+    .relic-roster-bar>.roster-toolbar:first-child {
         align-items: flex-start;
     }
 
@@ -881,7 +875,7 @@
     overflow-wrap: anywhere;
 }
 
-.relic-owned-slot + .relic-owned-slot {
+.relic-owned-slot+.relic-owned-slot {
     margin-top: 7px;
 }
 

@@ -25,7 +25,7 @@ import Footer from '../components/Footer.astro';
 import CalculationLinks from '../components/CalculationLinks.astro';
 import BuildSwitcher from '../components/BuildSwitcher.astro';
 import { t } from '../utils/i18n';
-import { sitePath } from '../utils/paths';
+import { sitePath, localizedPath } from '../utils/paths';
 
 const {
     character,
@@ -121,163 +121,140 @@ const bestRoleLabel = t(locale, 'ui', 'Best Role');
         <Header locale={locale} lang={lang} character={characterSlug} />
 
         <div class="page character-page">
-            <div class="character-page-layout">
-                <!-- LEFT SIDEBAR -->
-                <aside
-                    class="character-header"
-                    aria-labelledby="character-title"
-                >
+            <nav class="character-crumb" aria-label="Breadcrumb">
+                <a href={localizedPath(lang)}>
+                    {t(locale, 'ui', 'Characters', undefined, false) ||
+                        'Characters'}
+                </a>
+                <span aria-hidden="true">/</span>
+                <span>{character}</span>
+            </nav>
+
+            <header
+                class="character-banner"
+                aria-labelledby="character-title"
+            >
+                <div class="character-banner-portrait">
                     {
                         characterHeaderImage && (
-                            <div class="character-art-stage">
-                                <Image
-                                    class="character-image"
-                                    src={characterHeaderImage}
-                                    alt={characterArtAlt}
-                                    loading="eager"
-                                    decoding="async"
-                                    fetchpriority="high"
-                                    width={132}
-                                    height={132}
-                                    densities={[1, 2]}
-                                />
+                            <Image
+                                class="character-image"
+                                src={characterHeaderImage}
+                                alt={characterArtAlt}
+                                loading="eager"
+                                decoding="async"
+                                fetchpriority="high"
+                                width={132}
+                                height={132}
+                                densities={[1, 2]}
+                            />
+                        )
+                    }
+                </div>
+
+                <div class="character-banner-copy">
+                    {
+                        rarityStars && (
+                            <div class="character-rarity-stars">
+                                {rarityStars}
                             </div>
                         )
                     }
 
-                    <div class="character-header-copy">
-                        <div class="character-title-row">
-                            <h1
-                                id="character-title"
-                                class="page-title"
-                                data-pagefind-body
-                            >
-                                {character}
-                            </h1>
-                        </div>
+                    <h1
+                        id="character-title"
+                        class="page-title"
+                        data-pagefind-body
+                    >
+                        {character}
+                    </h1>
 
+                    <div class="character-tags">
                         {
-                            (rarityStars || pathLabel) && (
-                                <div class="character-identity-meta">
-                                    {rarityStars && (
-                                        <span class="character-rarity-stars">
-                                            {rarityStars}
-                                        </span>
-                                    )}
-
-                                    {rarityStars && pathLabel && (
-                                        <span
-                                            class="character-identity-separator"
-                                            aria-hidden="true"
-                                        />
-                                    )}
-                                    {typeIcon && (
-                                        <img
-                                            class="character-title-type-icon"
-                                            src={typeIcon.src}
-                                            alt=""
-                                            title={typeLabel}
-                                            width="30"
-                                            height="30"
-                                            aria-hidden="true"
-                                        />
-                                    )}
-                                    {pathIcon && (
-                                        <img
-                                            class="character-path-icon"
-                                            src={pathIcon.src}
-                                            alt=""
-                                            width="22"
-                                            height="22"
-                                            aria-hidden="true"
-                                        />
-                                    )}
-
-                                    {pathLabel && (
-                                        <span class="character-path-name">
-                                            {pathLabel}
-                                        </span>
-                                    )}
-                                </div>
+                            typeIcon && (
+                                <span class="character-tag is-type">
+                                    <img
+                                        src={typeIcon.src}
+                                        alt=""
+                                        width="18"
+                                        height="18"
+                                        aria-hidden="true"
+                                    />
+                                    {typeLabel}
+                                </span>
                             )
                         }
-
-                        <div class="character-header-meta">
-                            {
-                                metadata?.last_updated && (
-                                    <div class="last-updated">
-                                        <span>
-                                            {t(locale, 'ui', 'Last Updated')}
-                                        </span>
-
-                                        <strong>
-                                            {t(locale, 'ui', 'Version')}{' '}
-                                            {metadata.last_updated}
-                                        </strong>
-                                    </div>
-                                )
-                            }
-                        </div>
+                        {
+                            pathIcon && (
+                                <span class="character-tag">
+                                    <img
+                                        src={pathIcon.src}
+                                        alt=""
+                                        width="18"
+                                        height="18"
+                                        aria-hidden="true"
+                                    />
+                                    {pathLabel}
+                                </span>
+                            )
+                        }
+                        {
+                            metadata?.last_updated && (
+                                <span class="character-tag last-updated">
+                                    {t(locale, 'ui', 'Last Updated')}:{' '}
+                                    <strong>
+                                        {t(locale, 'ui', 'Version')}{' '}
+                                        {metadata.last_updated}
+                                    </strong>
+                                </span>
+                            )
+                        }
                     </div>
-
-                    <BuildSwitcher
-                        builds={builds}
-                        defaultBuildSlug={defaultBuildSlug}
-                        buildLabel={buildLabel}
-                        bestRoleLabel={bestRoleLabel}
-                        placement="mobile"
-                    />
-
-                    {
-                        builds.length > 0 && (
-                            <div class="build-calculation-panels">
-                                {builds
-                                    .filter(
-                                        (build: any) => build.hasCalculations,
-                                    )
-                                    .map((build: any) => {
-                                        const isDefaultBuild =
-                                            build.slug === defaultBuildSlug;
-
-                                        return (
-                                            <div
-                                                class={`build-calculation-panel${
-                                                    isDefaultBuild
-                                                        ? ' is-active'
-                                                        : ''
-                                                }`}
-                                                data-build-calculation-panel
-                                                data-id={build.slug}
-                                                hidden={!isDefaultBuild}
-                                                aria-hidden={
-                                                    isDefaultBuild
-                                                        ? 'false'
-                                                        : 'true'
-                                                }
-                                            >
-                                                <CalculationLinks
-                                                    buildNote={build.buildNote}
-                                                    locale={locale}
-                                                />
-                                            </div>
-                                        );
-                                    })}
-                            </div>
-                        )
-                    }
-                </aside>
-
-                <!-- MAIN CHARACTER BUILD CONTENT -->
-                <div class="character-main">
-                    <BuildSwitcher
-                        builds={builds}
-                        defaultBuildSlug={defaultBuildSlug}
-                        buildLabel={buildLabel}
-                        bestRoleLabel={bestRoleLabel}
-                        placement="desktop"
-                    />
-                    <slot />
                 </div>
+
+                <BuildSwitcher
+                    builds={builds}
+                    defaultBuildSlug={defaultBuildSlug}
+                    buildLabel={buildLabel}
+                    bestRoleLabel={bestRoleLabel}
+                    placement="banner"
+                />
+            </header>
+
+            {
+                builds.length > 0 && (
+                    <div class="build-calculation-panels">
+                        {builds
+                            .filter((build: any) => build.hasCalculations)
+                            .map((build: any) => {
+                                const isDefaultBuild =
+                                    build.slug === defaultBuildSlug;
+
+                                return (
+                                    <div
+                                        class={`build-calculation-panel${
+                                            isDefaultBuild ? ' is-active' : ''
+                                        }`}
+                                        data-build-calculation-panel
+                                        data-id={build.slug}
+                                        hidden={!isDefaultBuild}
+                                        aria-hidden={
+                                            isDefaultBuild ? 'false' : 'true'
+                                        }
+                                    >
+                                        <CalculationLinks
+                                            buildNote={build.buildNote}
+                                            locale={locale}
+                                        />
+                                    </div>
+                                );
+                            })}
+                    </div>
+                )
+            }
+
+            <div class="character-main">
+                <slot />
             </div>
         </div>
 

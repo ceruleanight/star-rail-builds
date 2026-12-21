@@ -118,14 +118,9 @@ export function getHomePageData(lang = 'en') {
             );
         });
 
-    const recentlyUpdatedCharacters = characters.filter(
-        (character) => character.isRecentlyUpdated,
-    );
-
     return {
         characters,
         recentVersions,
-        recentlyUpdatedCharacters,
         lang,
         locale,
     };

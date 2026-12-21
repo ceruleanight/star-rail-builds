@@ -11,7 +11,7 @@ import '../../styles/characters.css';
 
 import { getCharacterPlanData } from '../../utils/character-plans';
 import { getLocale, t } from '../../utils/i18n';
-import { localizedPath, sitePath } from '../../utils/paths';
+import { sitePath } from '../../utils/paths';
 import { getLanguageStaticPaths } from '../../utils/routes';
 
 export const getStaticPaths = getLanguageStaticPaths;
@@ -33,7 +33,7 @@ const characters = getCharacterPlanData(lang);
         <Header locale={locale} lang={lang} page="characters" />
         <main class="plan-page">
             <h1>{title}</h1>
-            <CharacterPlanner {characters} {locale} relicsHref={localizedPath(lang, 'relics')} />
+            <CharacterPlanner {characters} {locale} />
         </main>
         <Footer {lang} />
     </body>

@@ -158,56 +158,55 @@ const buildGuideLabel = t(locale, 'ui', 'Builds', undefined, false);
                                             </div>
                                         )}
 
-                                        <div class="grid">
-                                            {build.lightCones && (
-                                                <LightCone
-                                                    lightCones={
-                                                        build.lightCones
-                                                    }
-                                                    locale={locale}
-                                                    lang={currentLang}
-                                                />
-                                            )}
-
-                                            {build.relics.sets && (
-                                                <Relic
-                                                    relics={build.relics}
-                                                    locale={locale}
-                                                    lang={currentLang}
-                                                />
-                                            )}
-
-                                            {build.relics.mainstats &&
-                                                build.relics.substats && (
-                                                    <RelicStats
-                                                        relics={build.relics}
+                                        <div class="grid build-columns">
+                                            <div class="build-col">
+                                                {build.lightCones && (
+                                                    <LightCone
+                                                        lightCones={
+                                                            build.lightCones
+                                                        }
                                                         locale={locale}
+                                                        lang={currentLang}
                                                     />
                                                 )}
 
-                                            {(build.recommendedStats ||
-                                                build.traces) && (
-                                                <div class="stats-traces-column">
-                                                    {build.recommendedStats && (
-                                                        <RecommendedStats
-                                                            stats={
-                                                                build.recommendedStats
-                                                            }
+                                                {build.relics.sets && (
+                                                    <Relic
+                                                        relics={build.relics}
+                                                        locale={locale}
+                                                        lang={currentLang}
+                                                    />
+                                                )}
+                                            </div>
+
+                                            <div class="build-col">
+                                                {build.relics.mainstats &&
+                                                    build.relics.substats && (
+                                                        <RelicStats
+                                                            relics={build.relics}
                                                             locale={locale}
                                                         />
                                                     )}
 
-                                                    {build.traces && (
-                                                        <Trace
-                                                            traces={
-                                                                build.traces
-                                                            }
-                                                            locale={locale}
-                                                            characterData={
-                                                                characterData
-                                                            }
-                                                        />
-                                                    )}
+                                                {build.recommendedStats && (
+                                                    <RecommendedStats
+                                                        stats={
+                                                            build.recommendedStats
+                                                        }
+                                                        locale={locale}
+                                                    />
+                                                )}
+                                            </div>
+
+                                            {build.traces && (
+                                                <div class="build-span">
+                                                    <Trace
+                                                        traces={build.traces}
+                                                        locale={locale}
+                                                        characterData={
+                                                            characterData
+                                                        }
+                                                    />
                                                 </div>
                                             )}
                                         </div>

@@ -17,9 +17,7 @@ export const getStaticPaths = getLanguageStaticPaths;
 const requestedLang = Array.isArray(Astro.params.lang)
     ? Astro.params.lang[0]
     : Astro.params.lang;
-const { characters, lang, locale, recentlyUpdatedCharacters } = getHomePageData(
-    requestedLang ?? 'en',
-);
+const { characters, lang, locale } = getHomePageData(requestedLang ?? 'en');
 const latestChangelogEntry = changelog.groups[0]?.entries?.[0];
 const lastUpdatedLabel =
     t(locale, 'ui', 'Last Updated', undefined, false) || 'Last Updated';
@@ -101,10 +99,7 @@ const latestChangelogLabel = latestChangelogEntry
                     </a>
                 )
             }
-            <HomeFilters
-                locale={locale}
-                recentlyUpdatedCount={recentlyUpdatedCharacters.length}
-            />
+            <HomeFilters locale={locale} />
             <HomeRoster characters={characters} locale={locale} lang={lang} />
         </main>
         <Footer lang={lang} />

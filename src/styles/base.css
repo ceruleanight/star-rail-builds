@@ -52,6 +52,11 @@ html::-webkit-scrollbar-thumb:hover,
     box-sizing: border-box;
 }
 
+/* Use platform popups as a fallback; themed controls opt into base-select. */
+select {
+    appearance: menulist;
+}
+
 body {
     display: flex;
     min-height: 100vh;

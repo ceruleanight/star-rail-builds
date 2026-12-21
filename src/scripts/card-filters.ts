@@ -432,8 +432,7 @@ if (kind) {
                     return card.dataset.characterMatches === 'true';
                 }
 
-                const key = name === 'updated' ? 'recentUpdated' : name;
-                const cardValue = card.dataset[key] ?? '';
+                const cardValue = card.dataset[name] ?? '';
                 return name === 'tagGroups'
                     ? cardValue.split(' ').includes(selected)
                     : cardValue === selected;

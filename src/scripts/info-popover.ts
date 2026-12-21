@@ -19,18 +19,12 @@ const getPopover = (target: EventTarget | null) => {
     );
     if (direct) return direct;
 
-    return (
-        target
-            .closest('.rank-row')
-            ?.querySelector<HTMLElement>(
-                '.weapon-popover[data-info-popover-html], ' +
-                '.artifact-popover[data-info-popover-html]',
-            ) ?? null
-    );
+    return null;
 };
 
-const getHoverArea = (popover: HTMLElement) =>
-    popover.closest<HTMLElement>('.rank-row') ?? popover;
+// Only the item name (the popover element itself) is hoverable,
+// not the whole row.
+const getHoverArea = (popover: HTMLElement) => popover;
 
 function cancelHide() {
     clearTimeout(hideTimer);
@@ -43,7 +37,7 @@ function scheduleHide() {
     // Allow crossing the gap between the option and the popup.
     hideTimer = setTimeout(() => {
         if (!pinned) hidePopover();
-    }, 40);
+    }, 140);
 }
 
 function positionCard(popover: HTMLElement) {
@@ -55,7 +49,7 @@ function positionCard(popover: HTMLElement) {
     const triggerRect = trigger.getBoundingClientRect();
     const cardRect = card.getBoundingClientRect();
 
-    const gap = 40;
+    const gap = 14;
     const verticalPosition = 0.1;
     const edge = 8;
 

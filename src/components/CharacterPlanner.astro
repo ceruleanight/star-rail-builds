@@ -6,10 +6,9 @@ import type { getCharacterPlanData } from '../utils/character-plans';
 interface Props {
     characters: ReturnType<typeof getCharacterPlanData>;
     locale: ReturnType<typeof getLocale>;
-    relicsHref: string;
 }
 
-const { characters, locale, relicsHref } = Astro.props;
+const { characters, locale } = Astro.props;
 const ui = (id: string) => t(locale, 'ui', id);
 const groups = Map.groupBy(characters, ({ element }) => element);
 const cards = characters.map((character) => ({
@@ -32,8 +31,7 @@ const cards = characters.map((character) => ({
 >
     <div class="roster-panel">
         <div class="roster-toolbar">
-            <p>{ui('Roster selected')} <strong data-roster-count aria-live="polite">0</strong></p>
-            <a href={relicsHref}>{ui('Plan open relics')}</a>
+            <p>{ui('Roster selected')}: <strong data-roster-count aria-live="polite">0</strong></p>
         </div>
         <p class="roster-hint">{ui('Planner hint')}</p>
         <div class="roster-toolbar roster-search-row">

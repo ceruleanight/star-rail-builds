@@ -244,6 +244,12 @@ const rosterCharacters: ReturnType<typeof getCharacterViewModel>[] =
                                 )}
                             </span>
                             <span
+                                class="roster-character-stars"
+                                aria-hidden="true"
+                            >
+                                {'\u2605'.repeat(Number(character.rarity) || 0)}
+                            </span>
+                            <span
                                 class="roster-character-emblems"
                                 aria-hidden="true"
                             >
