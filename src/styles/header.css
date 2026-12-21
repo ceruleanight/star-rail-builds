@@ -52,16 +52,6 @@ html[data-search-shortcut-banner-dismissed='true']
   padding: 0 18px;
 }
 
-/* Keep the nav flush with the content box on narrower page layouts. */
-body:has(.character-page) .navbar {
-  max-width: 1200px;
-  padding: 0 16px;
-}
-
-body:has(.simple-page-wide) .navbar {
-  padding: 0 16px;
-}
-
 .logo-link {
   display: inline-flex;
   flex: 0 0 auto;
@@ -275,11 +265,39 @@ a.nav-link:focus-visible,
   color: #111;
 }
 
+@supports (appearance: base-select) {
+  .language-select option {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .language-select option:hover,
+  .language-select option:focus {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .language-select option:checked {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent);
+  }
+}
+
 .language-select:hover,
 .language-select:focus-visible {
   border-color: var(--accent);
   background: rgba(255, 255, 255, 0.08);
   outline: none;
+}
+
+@supports (appearance: base-select) {
+  .language-select,
+  .language-select:hover,
+  .language-select:focus-visible {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='m1 2 3 3 3-3' fill='none' stroke='white' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 8px 8px;
+  }
 }
 
 .nav-toggle {

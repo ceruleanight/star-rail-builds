@@ -478,11 +478,8 @@ body::after {
     }
 
     .home-native-select,
-    .language-select,
     .home-native-select:hover,
-    .home-native-select:focus-visible,
-    .language-select:hover,
-    .language-select:focus-visible {
+    .home-native-select:focus-visible {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='m1 2 3 3 3-3' fill='none' stroke='white' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E");
         background-position: right 8px center;
         background-repeat: no-repeat;
@@ -772,8 +769,8 @@ body[data-type='imaginary'] {
 }
 
 .page.character-page {
-    max-width: 1240px;
-    padding: 28px 20px 64px;
+    max-width: 1280px;
+    padding: 28px 18px 64px;
 }
 
 .character-page-layout {
