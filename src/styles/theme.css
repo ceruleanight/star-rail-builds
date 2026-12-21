@@ -604,7 +604,8 @@ body::after {
 }
 
 .roster-character-name {
-    font-size: 0.9rem;
+    font-size: 0.75rem;
+    text-wrap: balance;
 }
 
 .roster-character-stars {
