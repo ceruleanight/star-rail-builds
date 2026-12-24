@@ -34,12 +34,23 @@ function renderUsage(
     allSubstats: Substat[],
     labels: Record<string, string | undefined>,
 ) {
-    const characters = new Map<string, { name: string; href: string; rarity: string; pieces: Set<number> }>();
+    const characters = new Map<string, {
+        name: string;
+        href: string;
+        rarity: string;
+        pieces: Set<number>;
+        entries: OwnedSetUsage[];
+    }>();
     for (const entry of usage) {
         const person = characters.get(entry.characterId) ?? {
-            name: entry.characterName, href: entry.href, rarity: entry.characterRarity, pieces: new Set<number>(),
+            name: entry.characterName,
+            href: entry.href,
+            rarity: entry.characterRarity,
+            pieces: new Set<number>(),
+            entries: [],
         };
         person.pieces.add(entry.pieces);
+        person.entries.push(entry);
         characters.set(entry.characterId, person);
     }
 
@@ -51,6 +62,10 @@ function renderUsage(
         const link = element('a', person.name + ' · ' + pieces.join(' / '),
             'artifact-set-usage-chip character-rarity-' + person.rarity);
         link.href = person.href;
+        const popoverHtml =
+            person.entries.find((entry) => entry.href === person.href)?.popoverHtml ??
+            person.entries[0]?.popoverHtml;
+        if (popoverHtml) link.dataset.usagePopoverHtml = popoverHtml;
         item.append(link);
         names.append(item);
     }
@@ -199,7 +214,14 @@ function initRelicRoster(root: HTMLElement) {
                     statsBySlot.set(key, slot);
                 }
             }
-            renderUsage(panel, selected, statsBySlot, substats, allSubstats, root.dataset);
+            renderUsage(
+                panel,
+                selected,
+                statsBySlot,
+                substats,
+                allSubstats,
+                root.dataset,
+            );
         }
 
         for (const button of buttons) {

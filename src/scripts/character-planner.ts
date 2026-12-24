@@ -7,13 +7,26 @@ import {
 function initPlanner(root: HTMLElement) {
     const grid = root.querySelector<HTMLElement>('[data-plan-grid]');
     const sort = root.querySelector<HTMLSelectElement>('[data-character-sort]');
+    const planSearch = root.querySelector<HTMLInputElement>('[data-plan-search]');
     const search = root.querySelector<HTMLInputElement>('[data-roster-search]');
     const transfer = root.querySelector<HTMLTextAreaElement>('[data-roster-transfer]');
     const file = root.querySelector<HTMLInputElement>('[data-roster-file]');
     const status = root.querySelector<HTMLElement>('[data-roster-status]');
     const count = root.querySelector<HTMLElement>('[data-roster-count]');
     const empty = root.querySelector<HTMLElement>('[data-plan-empty]');
-    if (!grid || !sort || !search || !transfer || !file || !status || !count || !empty) return;
+    const searchEmpty = root.querySelector<HTMLElement>('[data-plan-search-empty]');
+    if (
+        !grid ||
+        !sort ||
+        !planSearch ||
+        !search ||
+        !transfer ||
+        !file ||
+        !status ||
+        !count ||
+        !empty ||
+        !searchEmpty
+    ) return;
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-plan-card]'));
     const byId = new Map(cards.map((card) => [card.dataset.id ?? '', card]));
@@ -62,15 +75,18 @@ function initPlanner(root: HTMLElement) {
     }
 
     function render() {
-        if (!count || !empty) return;
+        const query = planSearch.value.trim().toLowerCase();
         count.textContent = String(owned.size);
         empty.hidden = owned.size > 0;
+        let visible = 0;
         for (const chip of roster) {
             chip.setAttribute('aria-pressed', String(owned.has(chip.dataset.id ?? '')));
         }
         for (const [id, card] of byId) {
-            card.hidden = !owned.has(id);
-            if (card.hidden) continue;
+            const selected = owned.has(id);
+            card.hidden = !selected || !(card.dataset.name ?? '').toLowerCase().includes(query);
+            if (!selected || card.hidden) continue;
+            visible += 1;
             const plan = getPlan(id);
             for (const chip of card.querySelectorAll<HTMLButtonElement>('[data-plan-set], [data-plan-stat]')) {
                 const { key, slot, stat } = chip.dataset;
@@ -78,6 +94,7 @@ function initPlanner(root: HTMLElement) {
                 chip.setAttribute('aria-pressed', String(Boolean(selected)));
             }
         }
+        searchEmpty.hidden = !query || owned.size === 0 || visible > 0;
     }
 
     function updateRoster() {
@@ -198,6 +215,7 @@ function initPlanner(root: HTMLElement) {
         file.value = '';
     });
     search.addEventListener('input', searchRoster);
+    planSearch.addEventListener('input', render);
     sort.addEventListener('change', sortCards);
     window.addEventListener('storage', (event) => {
         if (!isRosterEvent(event)) return;

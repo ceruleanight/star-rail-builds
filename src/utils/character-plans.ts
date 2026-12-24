@@ -1,4 +1,4 @@
-import { getWipNoteItems } from './build-usage';
+import { getWipNoteItems, renderUsagePopoverHtml } from './build-usage';
 import { getAllBuildMainStatSlots, getAllBuildSubstats } from './build-stats';
 import { getPublicCharacterName, getPublicCharacterSlug } from './character-slugs';
 import { loadJSON, normalizeVersion, readJSONFile, toTitleCase } from './content';
@@ -43,13 +43,26 @@ export function getCharacterPlanData(lang: string) {
             const rankedKey = section.family === 'cavern' ? 'relic_sets' : 'planar_ornaments';
             const ranked = builds.flatMap((build) =>
                 collectSetItems(build.sets, section.pieces, rankedKey)
-                    .map((item) => ({ ...item, href: href(build.name), isWip: false })),
+                    .map((item) => ({
+                        ...item,
+                        href: href(build.name),
+                        isWip: false,
+                        buildName: build.name,
+                        buildPath: build.path,
+                    })),
             ).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
             const wip = builds.flatMap((build) =>
                 getWipNoteItems(build.notes, 'relic', 'set', normalizeSetId).flatMap((item) =>
                     item.id && Object.hasOwn(relicSets, item.id) &&
                     relicSets[item.id].type === section.family && section.key !== 'relic-two'
-                        ? [{ id: item.id, rank: undefined, href: href(build.name), isWip: true }]
+                        ? [{
+                            id: item.id,
+                            rank: undefined,
+                            href: href(build.name),
+                            isWip: true,
+                            buildName: build.name,
+                            buildPath: build.path,
+                        }]
                         : [],
                 ),
             );
@@ -64,6 +77,14 @@ export function getCharacterPlanData(lang: string) {
                 name: t(locale, 'relic', set.id, undefined, false),
                 image: resolveRelicAssetUrl(set.id),
                 href: set.href,
+                popoverHtml: renderUsagePopoverHtml(locale, lang, {
+                    characterName: name,
+                    characterRarity: character.rarity,
+                    href: set.href,
+                    isWip: set.isWip,
+                    buildName: set.buildName,
+                    buildPath: set.buildPath,
+                }),
                 rank: set.rank,
                 isWip: set.isWip,
             }));

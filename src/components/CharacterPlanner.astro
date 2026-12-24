@@ -83,6 +83,15 @@ const cards = characters.map((character) => ({
 
     <div class="plan-toolbar roster-toolbar">
         <h2>{ui('Plan heading')}</h2>
+        <label class="plan-search">
+            {ui('Character Search')}
+            <input
+                type="search"
+                data-plan-search
+                placeholder={ui('Enter character name')}
+                autocomplete="off"
+            />
+        </label>
         <label class="roster-sort">
             {ui('Sort by')}
             <select class="home-native-select" data-character-sort autocomplete="off">
@@ -94,6 +103,14 @@ const cards = characters.map((character) => ({
     </div>
 
     <p class="roster-hint" data-plan-empty>{ui('Plan no characters')}</p>
+    <p
+        class="roster-hint"
+        data-plan-search-empty
+        role="status"
+        hidden
+    >
+        {ui('No characters found')}
+    </p>
     <div class="plan-grid" data-plan-grid>
         {cards.map(({ character }) => (
             <article

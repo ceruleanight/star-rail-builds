@@ -1,13 +1,13 @@
 import path from 'path';
 import { getCharacterPlanData } from './character-plans';
-import { getBuildMainStatSlots, getSubstatOptions, statName, type RankedStat } from './build-stats';
+import { getSubstatOptions, type RankedStat } from './build-stats';
 import { collectSetItems, normalizeSetId } from './relic-set-items';
 import {
     getBestBuildUsage,
     getWipNoteItems,
-    type BuildUsage,
+    renderUsagePopoverHtml,
 } from './build-usage';
-import { loadJSON, readJSONFile, toTitleCase } from './content';
+import { loadJSON, readJSONFile } from './content';
 import { getLocale, t } from './i18n';
 import { resolveRelicAssetImage } from './item-assets';
 
@@ -16,6 +16,7 @@ export type OwnedSetUsage = {
     characterName: string;
     characterRarity: string;
     href: string;
+    popoverHtml: string;
     isWip: boolean;
     pieces: number;
     substats: RankedStat[];
@@ -212,67 +213,6 @@ function getRelicSetUsage(locale: any, lang: string) {
     };
 }
 
-function escapeHtml(value: unknown) {
-    return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
-
-/**
- * Builds the hover card shown for one character chip: the main stats for the
- * four relic slots that vary (Body, Feet, Planar Sphere, Link Rope) and the
- * substat priority, all taken from the build the chip links to.
- */
-function renderUsagePopoverHtml(locale: any, lang: string, usage: BuildUsage) {
-    const mainStats = loadJSON(usage.buildPath, 'relic-mainstats.json')?.main_stats;
-    const substats = loadJSON(usage.buildPath, 'relic-substats.json')?.substats_priority;
-
-    if (!mainStats && !substats) return '';
-
-    const buildNotes = loadJSON(usage.buildPath, 'build-notes.json');
-    const buildName =
-        buildNotes?.name?.[lang] ??
-        buildNotes?.name?.en ??
-        toTitleCase(usage.buildName);
-
-    const slotRows = getBuildMainStatSlots(locale, usage.buildPath)
-        .filter((slot) => slot.value)
-        .map((slot) => `<div class="usage-popover-row"><span class="usage-popover-slot">${escapeHtml(slot.label)}</span><span class="usage-popover-value">${escapeHtml(slot.value)}</span></div>`)
-        .join('');
-
-    const substatChips = (substats ?? [])
-        .map((entry: any, index: number) => {
-            const items = Array.isArray(entry?.items) ? entry.items : [entry];
-            const names = items.map((item: any) => statName(locale, item)).filter(Boolean);
-
-            return names.length
-                ? `<span class="usage-popover-sub"><strong>${index + 1}</strong>${escapeHtml(
-                    names.join(' \u2248 '),
-                )}</span>`
-                : '';
-        })
-        .join('');
-
-    return [
-        `<span class="usage-popover-header"><span class="usage-popover-name">${escapeHtml(
-            usage.characterName,
-        )}</span><span class="usage-popover-build">${escapeHtml(buildName)}</span></span>`,
-        slotRows
-            ? `<span class="usage-popover-section"><span class="usage-popover-title">${escapeHtml(
-                t(locale, 'ui', 'Main Stats', undefined, false),
-            )}</span>${slotRows}</span>`
-            : '',
-        substatChips
-            ? `<span class="usage-popover-section"><span class="usage-popover-title">${escapeHtml(
-                t(locale, 'ui', 'Substats', undefined, false),
-            )}</span><span class="usage-popover-subs">${substatChips}</span></span>`
-            : '',
-    ].join('');
-}
-
 function getRelicSetEntries(
     locale: any,
     lang: string,
@@ -368,6 +308,7 @@ export function getRelicSetBrowserData(
                 usage.push({
                     characterId: character.id, characterName: character.name, characterRarity: character.rarity,
                     href: set.href, isWip: set.isWip, pieces: set.pieces,
+                    popoverHtml: set.popoverHtml,
                     substats: character.substats,
                     slots: character.slots.filter((slot) => slot.family === section.family)
                         .map(({ key, label, stats }) => ({ key, label, stats })),
